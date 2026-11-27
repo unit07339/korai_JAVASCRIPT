@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" class="search">
+    <button onclick="handleSearchOnClick();">검색</button>
+
+    <h1>김준일</h1>
+    <h1>김준이</h1>
+    <h1>김준삼</h1>
+
+    <script>
+        function handleSearchOnClick() {
+            // const h1Elements = document.getElementsByTagName("h1");
+            // const searchInput = document.querySelector('.search');
+            // if (searchInput.value === '김준이') {
+            //     console.log(h1Elements[1]);
+            //     h1Elements[0].innerText = '김준일';
+            //     h1Elements[1].innerText = '김준이(+--)';
+            //     h1Elements[2].innerText = '김준삼';
+            // }
+            // if (searchInput.value === '김준삼') {
+            //     console.log(h1Elements[2]);
+            //     h1Elements[0].innerText = '김준일';
+            //     h1Elements[1].innerText = '김준이';
+            //     h1Elements[2].innerText = '김준삼(+--)';
+            // }
+            // if (searchInput.value === '김준일') {
+            //     console.log(h1Elements[0]);
+            //     h1Elements[0].innerText = '김준일(+--)';
+            //     h1Elements[1].innerText = '김준이';
+            //     h1Elements[2].innerText = '김준삼';
+            // }
+
+
+            const searchInput = document.querySelector('.search');
+            console.log(searchInput.value);
+
+            const h1Elements = document.querySelectorAll('h1');
+            for (let i = 0; i < h1Elements.length; i++) {
+                if (h1Elements[i].innerText === searchInput.value) {
+                    h1Elements[i].innerText += "(+--)"
+                } else {
+                    h1Elements[i].innerText = h1Elements[i].innerText.replace("(+--)", "");
+                }
+            }
+
+
+        }
+
+
+
+
+
+        // input.value 
+    </script>
+
+</body>
+
+</html>
