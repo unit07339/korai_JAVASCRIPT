@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .input-group {
+            display: flex;
+            box-sizing: border-box;
+            border: 1px solid #222;
+            width: 200px;
+
+            &>label {
+                display: flex;
+                justify-content: space-between;
+                flex-grow: 1;
+
+                &::after {
+                    content: ":";
+                }
+            }
+
+            &>input {
+                box-sizing: border-box;
+                outline: none;
+                border: none;
+                width: 150px;
+            }
+        }
+
+        table {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            padding: 5px 15px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="input-group">
+        <label>id</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>name</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>age</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>major</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>score</label>
+        <input type="text">
+    </div>
+
+    <div>
+        <button onclick="handleAddOnClick()">추가</button>
+    </div>
+
+
+    <table class="students-tb">
+        <thead></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        let students = [
+            { id: 1, name: "김민수", age: 24, major: "컴퓨터공학", score: 88 },
+            { id: 2, name: "이서연", age: 22, major: "경영학", score: 95 },
+            { id: 3, name: "박지훈", age: 27, major: "전자공학", score: 72 },
+            { id: 4, name: "최유진", age: 25, major: "디자인", score: 81 },
+            { id: 5, name: "정하늘", age: 23, major: "컴퓨터공학", score: 64 },
+        ];
+
+
+        window.onload = () => {
+            render();
+        }
+
+        function render() {
+            tableHeadRender();
+            tableBodyRender();
+        }
+
+        function tableHeadRender() {
+            // const studentsTb = document.querySelector('.students-tb');
+            // const studentsThead = studentsTb.querySelector('thead');
+            /*document, table 에서도 querySelector 가져올 수 있음*/
+            const studentsThead = document.querySelector('.students-tb>thead');
+            studentsThead.innerHTML = `
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>age</th>
+                <th>major</th>
+                <th>score</th>
+            </tr>
+        `;
+        }
+
+        function tableBodyRender() {
+            const studentsTbody = document.querySelector('.students-tb>tbody');
+            studentsTbody.innerHTML = students.map(s => `
+            <tr>
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.age}</td>
+                <td>${s.major}</td>
+                <td>${s.score}</td>
+            </tr>
+        `).join("");
+        }
+
+
+
+        // studentsTbody.innerHTML = test.join("");
+        // /*배열에서 ,제거 .join("")*/
+        // console.log(test.join(""));
+        // // console.log([1, 2, 3, 4, 5].join("")); /*join()안에 넣은 문자로 배열을 이음*/
+
+        function handleAddOnClick() {
+            const inputs = document.querySelectorAll(".input-group>input");
+            const studentObj = {
+                id: inputs[0].value,
+                name: inputs[1].value,
+                age: inputs[2].value,
+                major: inputs[3].value,
+                score: inputs[4].value,
+            }
+            // students.push(studentObj);
+            students = [ ...students, studentObj ];
+            tableBodyRender();
+        }
+
+    </script>
+</body>
+
+</html>

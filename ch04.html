@@ -14,6 +14,7 @@
     <h1>김준일</h1>
     <h1>김준이</h1>
     <h1>김준삼</h1>
+    <h1 class="names"></h1>
 
     <script>
         function handleSearchOnClick() {
@@ -54,8 +55,8 @@
 
         }
 
-
-
+        document.querySelector('.names').innerHTML = '<em>김준사</em>'; /*객체.innerHtml*/
+        /*innerText면 <em> 까지 전부 포함된 text로 나타남*/
 
 
         // input.value 
